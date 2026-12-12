@@ -26,4 +26,11 @@ Side Blaster GFX/   pack originale scaricato (sorgente, non referenziato)
 - Colonna sonora: pack **Space Shooter Music** di Oblidivm (CC-BY 3.0), 5 tracce in loop da `assets/music/`. Crediti obbligatori: “MUSIC BY OBLIDIVM”.
 - Musica personale: metti file `.ogg`/`.mp3`/`.wav` in `user://music/` (`%APPDATA%\Godot\app_userdata\Blast\music\`) e il gioco userà quelli al posto delle tracce incluse, senza caricarli nel repository.
 
-Vedi `assets/CREDITS.md` per licenza e provenienza degli asset.
+## Licenze
+
+- **Codice** (script, scene, configurazione del progetto): **MIT** — vedi `LICENSE`.
+- **Grafica e effetti sonori**: **CC0** (Vesa Markku Vanhatupa / M484 Games).
+- **Musica**: **CC-BY 3.0** (Oblidivm) — attribuzione richiesta: “MUSIC BY OBLIDIVM”.
+- **Motore**: Godot Engine, licenza MIT (di terzi).
+
+Dettagli e provenienza dei file in `assets/CREDITS.md`.
