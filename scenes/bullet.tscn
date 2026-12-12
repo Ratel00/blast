@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ycq3kyf3yeh4" path="res://assets/sprites/player_shot.png" id="2_shot"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shot"]
-size = Vector2(26, 8)
+size = Vector2(8, 8)
 
 [node name="Bullet" type="Area2D" unique_id=1997338729]
 collision_layer = 2

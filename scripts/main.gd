@@ -5,6 +5,7 @@ extends Node2D
 const ENEMY_SPAWN_X := 620.0
 const PLAYER_START := Vector2(90.0, 162.0)
 const REPO_URL := "https://github.com/Ratel00/blast"
+const PLAYER_EXPLOSION_SOUND := preload("res://assets/audio/player_explosion.wav")
 
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
 @export var explosion_scene: PackedScene = preload("res://scenes/explosion.tscn")
@@ -68,14 +69,17 @@ func _on_player_damaged() -> void:
 	if lives <= 0:
 		_game_over = true
 		player.die()
-		_spawn_explosion(player.global_position)
+		_spawn_explosion(player.global_position, PLAYER_EXPLOSION_SOUND)
 		music.stop()
 		await get_tree().create_timer(0.9).timeout
-		pause_menu.open_game_over()
+		var rank := SaveData.submit_score(score)
+		pause_menu.open_game_over(score, SaveData.best_score(), rank)
 
-func _spawn_explosion(at: Vector2) -> void:
+func _spawn_explosion(at: Vector2, sound: AudioStream = null) -> void:
 	var explosion := explosion_scene.instantiate()
 	explosion.position = at
+	if sound != null:
+		explosion.sound_override = sound
 	effects.add_child(explosion)
 
 func _restart() -> void:
@@ -84,6 +88,7 @@ func _restart() -> void:
 	get_tree().reload_current_scene()
 
 func _quit() -> void:
+	SaveData.save_data()
 	music.stop()
 	# Sul web get_tree().quit() lascia il canvas congelato: si torna alla pagina del progetto.
 	if OS.has_feature("web"):

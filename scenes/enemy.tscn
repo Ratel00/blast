@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bs5ueqj32mbtb" path="res://scripts/enemy.gd" id="1_enemy"]
 [ext_resource type="Texture2D" uid="uid://uher52qtuohd" path="res://assets/sprites/enemy_fighter.png" id="2_fighter"]
+[ext_resource type="AudioStream" path="res://assets/audio/hit.wav" id="3_hit"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
 radius = 18.0
@@ -16,3 +17,7 @@ texture = ExtResource("2_fighter")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1331758246]
 shape = SubResource("CircleShape2D_enemy")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_hit")
+volume_db = -9.0

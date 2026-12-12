@@ -28,7 +28,7 @@ const EXTRA_TRACKS := {
 	"game_over": "defeated_game_over.ogg",
 }
 
-@export var volume_db := -8.0
+@export var base_volume_db := -8.0
 
 @onready var player: AudioStreamPlayer = $Player
 
@@ -37,10 +37,15 @@ var _index := 0
 var _failures := 0
 
 func _ready() -> void:
-	player.volume_db = volume_db
+	SaveData.music_volume_changed.connect(_apply_volume)
+	_apply_volume(SaveData.music_volume)
 	player.finished.connect(_advance)
 	_playlist = _build_playlist()
 	_play_current()
+
+## Converte il volume lineare 0..1 in dB, mantenendo il livello massimo a base_volume_db.
+func _apply_volume(value: float) -> void:
+	player.volume_db = base_volume_db + linear_to_db(maxf(value, 0.001))
 
 func _process(_delta: float) -> void:
 	player.stream_paused = get_tree().paused

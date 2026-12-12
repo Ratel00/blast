@@ -3,6 +3,7 @@ extends CanvasLayer
 ## HUD di gioco: punti, vite, suggerimenti comandi e lampeggi di feedback.
 
 @onready var score_label: Label = $Root/Score
+@onready var record_label: Label = $Root/Record
 @onready var lives_label: Label = $Root/Lives
 @onready var version_label: Label = $Root/Version
 @onready var damage_flash: ColorRect = $Root/DamageFlash
@@ -13,6 +14,11 @@ var _flash_tween: Tween
 func _ready() -> void:
 	var version := str(ProjectSettings.get_setting("application/config/version", ""))
 	version_label.text = "v" + version if version != "" else ""
+	SaveData.scores_changed.connect(_refresh_record)
+	_refresh_record()
+
+func _refresh_record() -> void:
+	record_label.text = "RECORD %d" % SaveData.best_score()
 
 func set_score(value: int) -> void:
 	score_label.text = "PUNTI %d" % value
