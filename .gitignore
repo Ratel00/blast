@@ -5,6 +5,7 @@
 # Export/build
 export/
 build/
+dist/
 *.pck
 *.zip
 
