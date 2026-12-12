@@ -51,6 +51,9 @@ jobs:
       - name: Import project
         run: '"$GODOT" --headless --import'
 
+      - name: Create output folders
+        run: mkdir -p build/windows build/linux build/macos build/web
+
       - name: Export Windows
         run: '"$GODOT" --headless --export-release "Windows Desktop" build/windows/Blast.exe'
 
