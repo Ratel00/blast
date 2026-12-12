@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.8-stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot
+        uses: actions/cache@v6
+        with:
+          path: |
+            ${{ runner.temp }}/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Setup Godot
+        run: |
+          set -euo pipefail
+          GODOT_BIN="$RUNNER_TEMP/godot/godot"
+          if [ ! -x "$GODOT_BIN" ]; then
+            mkdir -p "$RUNNER_TEMP/godot"
+            curl -fsSL -o /tmp/godot.zip \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+            unzip -q /tmp/godot.zip -d "$RUNNER_TEMP/godot"
+            mv "$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}_linux.x86_64" "$GODOT_BIN"
+            chmod +x "$GODOT_BIN"
+          fi
+          TEMPLATES_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
+          if [ ! -d "$TEMPLATES_DIR" ]; then
+            curl -fsSL -o /tmp/templates.tpz \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+            unzip -q /tmp/templates.tpz -d /tmp/templates
+            mkdir -p "$(dirname "$TEMPLATES_DIR")"
+            mv /tmp/templates/templates "$TEMPLATES_DIR"
+          fi
+          echo "GODOT=$GODOT_BIN" >> "$GITHUB_ENV"
+          "$GODOT_BIN" --version
+
+      - name: Import project
+        run: '"$GODOT" --headless --import'
+
+      - name: Create output folders
+        run: mkdir -p build/windows build/linux build/macos build/web
+
+      - name: Export Windows
+        run: '"$GODOT" --headless --export-release "Windows Desktop" build/windows/Blast.exe'
+
+      - name: Export Linux
+        run: '"$GODOT" --headless --export-release "Linux" build/linux/Blast.x86_64'
+
+      - name: Export macOS
+        run: '"$GODOT" --headless --export-release "macOS" build/macos/Blast.zip'
+
+      - name: Export Web
+        run: '"$GODOT" --headless --export-release "Web" build/web/index.html'
