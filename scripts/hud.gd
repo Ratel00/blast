@@ -4,10 +4,15 @@ extends CanvasLayer
 
 @onready var score_label: Label = $Root/Score
 @onready var lives_label: Label = $Root/Lives
+@onready var version_label: Label = $Root/Version
 @onready var damage_flash: ColorRect = $Root/DamageFlash
 
 var _lives_tween: Tween
 var _flash_tween: Tween
+
+func _ready() -> void:
+	var version := str(ProjectSettings.get_setting("application/config/version", ""))
+	version_label.text = "v" + version if version != "" else ""
 
 func set_score(value: int) -> void:
 	score_label.text = "PUNTI %d" % value
