@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://goi2rypucgvn"]
+
+[ext_resource type="Script" uid="uid://b3csq8iaabfqo" path="res://scripts/bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" uid="uid://b7hmsgbfed674" path="res://assets/sprites/enemy_shot.png" id="2_shot"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_shot"]
+radius = 5.0
+
+[node name="EnemyBullet" type="Area2D" unique_id=1762245083]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_bullet")
+speed = 215.0
+direction = Vector2(-1, 0)
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1842169013]
+texture = ExtResource("2_shot")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1156313684]
+shape = SubResource("CircleShape2D_shot")

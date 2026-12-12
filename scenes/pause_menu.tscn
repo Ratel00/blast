@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c4dnssmcsc2sw"]
+
+[ext_resource type="Script" uid="uid://dgopjcb2fkfnu" path="res://scripts/pause_menu.gd" id="1_pause"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=13795283]
+process_mode = 3
+layer = 20
+script = ExtResource("1_pause")
+
+[node name="Panel" type="Control" parent="." unique_id=91785428]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Panel" unique_id=1604530878]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="Panel" unique_id=1703669361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Center" unique_id=1024387005]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/Center/VBox" unique_id=1177046924]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Panel/Center/VBox" unique_id=543475686]
+custom_minimum_size = Vector2(140, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Riprendi"
+
+[node name="Restart" type="Button" parent="Panel/Center/VBox" unique_id=1092790014]
+custom_minimum_size = Vector2(140, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ricomincia"
+
+[node name="Quit" type="Button" parent="Panel/Center/VBox" unique_id=126226054]
+custom_minimum_size = Vector2(140, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Esci"
