@@ -22,6 +22,7 @@ var _dead := false
 var _flash_tween: Tween
 
 @onready var sprite: Sprite2D = $Sprite
+@onready var hit_sound: AudioStreamPlayer = $HitSound
 
 func _ready() -> void:
 	_base_y = position.y
@@ -73,6 +74,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 ## Lampeggio rosso quando il nemico incassa un colpo senza essere distrutto.
 func _flash() -> void:
+	hit_sound.play()
 	if _flash_tween != null and _flash_tween.is_valid():
 		_flash_tween.kill()
 	sprite.self_modulate = Color(1.0, 0.45, 0.45)

@@ -47,6 +47,39 @@ theme_override_font_sizes/font_size = 24
 text = "PAUSA"
 horizontal_alignment = 1
 
+[node name="Score" type="Label" parent="Panel/Center/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "PUNTI 0"
+horizontal_alignment = 1
+
+[node name="VolumeRow" type="HBoxContainer" parent="Panel/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/Center/VBox/VolumeRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Musica"
+
+[node name="Slider" type="HSlider" parent="Panel/Center/VBox/VolumeRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 100.0
+value = 100.0
+
+[node name="Value" type="Label" parent="Panel/Center/VBox/VolumeRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "100%"
+horizontal_alignment = 2
+
 [node name="Resume" type="Button" parent="Panel/Center/VBox" unique_id=543475686]
 custom_minimum_size = Vector2(140, 22)
 layout_mode = 2

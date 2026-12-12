@@ -12,7 +12,7 @@ Testo originale della licenza: `../Side Blaster GFX/License.txt`
 | File in `assets/` | Originale | Contenuto |
 |---|---|---|
 | `sprites/player_ship.png` | `images/image1.png` | nave del giocatore (50x50) |
-| `sprites/player_shot.png` | `images/image12.png` | proiettile del giocatore (34x17) |
+| `sprites/player_shot.png` | `images/image5.png` | proiettile del giocatore (11x11) |
 | `sprites/enemy_fighter.png` | `images/image30.png` | caccia nemico (50x50) |
 | `sprites/enemy_ufo.png` | `images/image35.png` | UFO nemico (50x50) |
 | `sprites/enemy_shot.png` | `images/image29.png` | proiettile nemico (11x11) |
@@ -20,8 +20,10 @@ Testo originale della licenza: `../Side Blaster GFX/License.txt`
 | `sprites/explosion_1.png`, `explosion_2.png` | `images/image94.png`, `image95.png` | esplosione piccola, 2 frame (40x40, non ancora usata) |
 | `audio/shoot.wav` | `sfx/sfx12.wav` | sparo del giocatore |
 | `audio/enemy_shoot.wav` | `sfx/sfx28.wav` | sparo nemico |
-| `audio/explosion.wav` | `sfx/sfx14.wav` | esplosione |
+| `audio/explosion.wav` | `sfx/sfx14.wav` | esplosione nemica |
+| `audio/player_explosion.wav` | `sfx/sfx15.wav` | esplosione della navicella del giocatore |
 | `audio/player_hit.wav` | `sfx/sfx9.wav` | impatto sul giocatore |
+| `audio/hit.wav` | `sfx/sfx25.wav` | impatto su un nemico |
 | `audio/powerup.wav` | `sfx/sfx2.wav` | jingle power-up (non ancora usato) |
 
 Nota: i file `sfx*.wav` non hanno nomi descrittivi. L'abbinamento è stato dedotto da durata e contenuto spettrale ed è facilmente modificabile: basta sostituire il file in `assets/audio/` mantenendo il nome.
