@@ -1,6 +1,15 @@
 # Blast
 
+**Gioca nel browser:** https://ratel00.github.io/blast/
+
+[![Deploy web](https://github.com/Ratel00/blast/actions/workflows/pages.yml/badge.svg)](https://github.com/Ratel00/blast/actions/workflows/pages.yml)
+
 Shoot 'em up orizzontale in stile Darius, in sviluppo con Godot 4.8 (GDScript).
+
+## Download
+
+Build per Windows, Linux e macOS nelle [Release](https://github.com/Ratel00/blast/releases).
+La build macOS non è firmata: al primo avvio serve clic destro → Apri.
 
 ## Comandi
 
