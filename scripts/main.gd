@@ -4,6 +4,7 @@ extends Node2D
 
 const ENEMY_SPAWN_X := 620.0
 const PLAYER_START := Vector2(90.0, 162.0)
+const REPO_URL := "https://github.com/Ratel00/blast"
 
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
 @export var explosion_scene: PackedScene = preload("res://scenes/explosion.tscn")
@@ -84,5 +85,9 @@ func _restart() -> void:
 
 func _quit() -> void:
 	music.stop()
+	# Sul web get_tree().quit() lascia il canvas congelato: si torna alla pagina del progetto.
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.location.href = '%s';" % REPO_URL)
+		return
 	await get_tree().process_frame
 	get_tree().quit()

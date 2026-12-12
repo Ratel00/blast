@@ -17,6 +17,8 @@ var _game_over := false
 
 func _ready() -> void:
 	panel.visible = false
+	if OS.has_feature("web"):
+		quit_button.text = "Torna al progetto"
 	resume_button.pressed.connect(close)
 	restart_button.pressed.connect(func() -> void: restart_requested.emit())
 	quit_button.pressed.connect(func() -> void: quit_requested.emit())
