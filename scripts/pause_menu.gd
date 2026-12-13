@@ -61,8 +61,14 @@ func open_pause() -> void:
 	resume_button.grab_focus()
 
 func open_game_over(score: int, best: int, rank: int) -> void:
+	_show_result("GAME OVER", score, best, rank)
+
+func open_victory(score: int, best: int, rank: int) -> void:
+	_show_result("HAI VINTO", score, best, rank)
+
+func _show_result(title_text: String, score: int, best: int, rank: int) -> void:
 	_game_over = true
-	title.text = "GAME OVER"
+	title.text = title_text
 	resume_button.visible = false
 	volume_row.visible = false
 	score_label.visible = true

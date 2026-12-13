@@ -18,6 +18,13 @@ La build macOS non è firmata: al primo avvio serve clic destro → Apri.
 | Muovi | WASD oppure frecce |
 | Spara | Barra spaziatrice |
 | Pausa | Esc |
+| Timer di debug | F3 (mostra/nasconde il tempo rimasto) |
+
+## Struttura di un livello
+
+1. **Ondate**: timer nascosto (90 s nel livello 1); con il passare del tempo le ondate diventano più numerose e veloci.
+2. **Boss**: a timer finito, quando non restano nemici in scena, entra il boss (robot). Niente più timer né ondate: va abbattuto (15 colpi).
+3. **Vittoria**: boss distrutto → +1 vita, bonus 3000 punti, record salvato e schermata “HAI VINTO”.
 
 ## Struttura
 

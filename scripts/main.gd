@@ -1,11 +1,24 @@
 extends Node2D
 
-## Livello di prova: gestisce spawn dei nemici, punteggio, vite e stato di gioco.
+## Controller di livello: ondate a tempo, comparsa del boss, vittoria.
+## La struttura prevede più livelli in LEVELS; per ora ce n'è uno di prova.
 
 const ENEMY_SPAWN_X := 620.0
 const PLAYER_START := Vector2(90.0, 162.0)
 const REPO_URL := "https://github.com/Ratel00/blast"
 const PLAYER_EXPLOSION_SOUND := preload("res://assets/audio/player_explosion.wav")
+
+const LEVELS: Array[Dictionary] = [
+	{
+		"duration": 90.0,
+		"boss_scene": "res://scenes/boss.tscn",
+		"boss_bonus": 3000,
+		"music": "level",
+		"boss_music": "boss",
+	},
+]
+
+enum Phase { INTRO, WAVES, BOSS_WAIT, BOSS, CLEARED, VICTORY, GAME_OVER }
 
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
 @export var explosion_scene: PackedScene = preload("res://scenes/explosion.tscn")
@@ -20,9 +33,16 @@ const PLAYER_EXPLOSION_SOUND := preload("res://assets/audio/player_explosion.wav
 
 var score := 0
 var lives := 3
-var _game_over := false
-var _spawn_timer := 1.0
-var _spawn_interval := 1.5
+
+var _level_index := 0
+var _phase := Phase.INTRO
+var _time_left := 0.0
+var _phase_timer := 0.0
+var _spawn_timer := 0.0
+var _big_wave_timer := 12.0
+var _boss_wait := 0.0
+var _debug_timer := false
+var _boss: Node2D
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -33,44 +53,153 @@ func _ready() -> void:
 	pause_menu.quit_requested.connect(_quit)
 	hud.set_score(score)
 	hud.set_lives(lives)
+	hud.set_timer_visible(false)
+	_start_level(0)
+
+func _start_level(index: int) -> void:
+	_level_index = index
+	var config: Dictionary = LEVELS[index]
+	_time_left = float(config["duration"])
+	_phase = Phase.INTRO
+	_phase_timer = 1.5
+	_spawn_timer = 0.8
+	_big_wave_timer = 12.0
+	_boss_wait = 0.0
+	hud.set_level(index + 1)
+	hud.show_banner("LIVELLO %d" % (index + 1), 1.5)
+	music.play_named(config["music"])
 
 func _process(delta: float) -> void:
-	if _game_over:
-		return
+	match _phase:
+		Phase.INTRO:
+			_phase_timer -= delta
+			if _phase_timer <= 0.0:
+				_phase = Phase.WAVES
+		Phase.WAVES:
+			_process_waves(delta)
+		Phase.BOSS_WAIT:
+			_process_boss_wait(delta)
+		Phase.CLEARED:
+			_phase_timer -= delta
+			if _phase_timer <= 0.0:
+				_open_victory()
+
+	if _debug_timer:
+		hud.set_time(_time_left)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("debug_timer"):
+		_debug_timer = not _debug_timer
+		hud.set_timer_visible(_debug_timer)
+		get_viewport().set_input_as_handled()
+
+func _process_waves(delta: float) -> void:
+	var duration := float(LEVELS[_level_index]["duration"])
+	_time_left = maxf(0.0, _time_left - delta)
+	var progress := 1.0 - (_time_left / duration if duration > 0.0 else 1.0)
+
 	_spawn_timer -= delta
 	if _spawn_timer <= 0.0:
-		_spawn_interval = maxf(0.65, _spawn_interval - 0.012)
-		_spawn_timer = _spawn_interval
-		_spawn_enemy()
+		_spawn_timer = lerpf(1.5, 0.8, progress)
+		var count := 1
+		if progress >= 0.7:
+			count = 3
+		elif progress >= 0.35:
+			count = 2
+		_spawn_wave(count, progress)
 
-func _spawn_enemy() -> void:
+	if progress > 0.66:
+		_big_wave_timer -= delta
+		if _big_wave_timer <= 0.0:
+			_big_wave_timer = 12.0
+			_spawn_wave(5, progress)
+
+	if _time_left <= 0.0:
+		_phase = Phase.BOSS_WAIT
+		_boss_wait = 0.0
+		hud.show_banner("ATTENZIONE", 1.5)
+
+func _process_boss_wait(delta: float) -> void:
+	if enemies.get_child_count() == 0:
+		_spawn_boss()
+		return
+	_boss_wait += delta
+	# Rete di sicurezza: se qualcosa resta bloccato, lo si rimuove.
+	if _boss_wait > 20.0:
+		for enemy in enemies.get_children():
+			enemy.queue_free()
+		_spawn_boss()
+
+func _spawn_wave(count: int, progress: float) -> void:
+	var base_y := _rng.randf_range(80.0, 244.0)
+	for i in count:
+		var y := clampf(base_y + (float(i) - (count - 1) / 2.0) * 34.0, 45.0, 280.0)
+		_spawn_enemy(y, -float(i) * 46.0, progress)
+
+func _spawn_enemy(y: float, x_offset: float, progress: float) -> void:
 	var enemy := enemy_scene.instantiate()
 	enemy.bullet_parent = bullets
-	enemy.position = Vector2(ENEMY_SPAWN_X, _rng.randf_range(50.0, 274.0))
-	enemy.speed = _rng.randf_range(55.0, 95.0)
-	enemy.hp = 1 if _rng.randf() < 0.3 else 2
+	enemy.position = Vector2(ENEMY_SPAWN_X + x_offset, y)
+	enemy.speed = _rng.randf_range(55.0, 75.0) + 25.0 * progress
+	if progress > 0.8 and _rng.randf() < 0.25:
+		enemy.hp = 3
+	elif progress < 0.35 and _rng.randf() < 0.5:
+		enemy.hp = 1
+	else:
+		enemy.hp = 2
 	if _rng.randf() < 0.35:
 		enemy.sprite_texture = preload("res://assets/sprites/enemy_ufo.png")
 	enemy.killed.connect(_on_enemy_killed)
 	enemies.add_child(enemy)
+
+func _spawn_boss() -> void:
+	var config: Dictionary = LEVELS[_level_index]
+	var boss: Node2D = load(config["boss_scene"]).instantiate()
+	boss.bullet_parent = bullets
+	boss.effects_parent = effects
+	boss.position = Vector2(660.0, 162.0)
+	boss.bonus_points = int(config["boss_bonus"])
+	boss.killed.connect(_on_boss_killed)
+	enemies.add_child(boss)
+	_boss = boss
+	_phase = Phase.BOSS
+	hud.show_banner("BOSS", 1.2)
+	music.play_named(config["boss_music"])
 
 func _on_enemy_killed(points: int, at: Vector2) -> void:
 	score += points
 	hud.set_score(score)
 	_spawn_explosion(at)
 
+func _on_boss_killed(points: int) -> void:
+	_boss = null
+	score += points
+	hud.set_score(score)
+	lives += 1
+	hud.set_lives(lives)
+	for bullet in bullets.get_children():
+		bullet.queue_free()
+	_phase = Phase.CLEARED
+	_phase_timer = 2.0
+	hud.show_banner("LIVELLO COMPLETATO", 2.0)
+	music.play_named("victory", false)
+
+func _open_victory() -> void:
+	_phase = Phase.VICTORY
+	var rank := SaveData.submit_score(score)
+	pause_menu.open_victory(score, SaveData.best_score(), rank)
+
 func _on_player_damaged() -> void:
-	if _game_over:
+	if _phase == Phase.GAME_OVER or _phase == Phase.VICTORY:
 		return
 	lives -= 1
 	hud.set_lives(maxi(lives, 0))
 	hud.flash_lives()
-	#hud.flash_damage()
 	if lives <= 0:
-		_game_over = true
+		_phase = Phase.GAME_OVER
 		player.die()
 		_spawn_explosion(player.global_position, PLAYER_EXPLOSION_SOUND)
-		music.stop()
+		music.play_named("game_over", false)
 		await get_tree().create_timer(0.9).timeout
 		var rank := SaveData.submit_score(score)
 		pause_menu.open_game_over(score, SaveData.best_score(), rank)

@@ -35,6 +35,8 @@ const EXTRA_TRACKS := {
 var _playlist: Array[String] = []
 var _index := 0
 var _failures := 0
+var _loop_current := true
+var _using_local := false
 
 func _ready() -> void:
 	SaveData.music_volume_changed.connect(_apply_volume)
@@ -52,19 +54,54 @@ func _process(_delta: float) -> void:
 
 ## Preferisce gli eventuali file locali in user://music/, altrimenti le tracce incluse.
 func _build_playlist() -> Array[String]:
-	var local: Array[String] = []
-	if DirAccess.dir_exists_absolute(LOCAL_DIR):
-		for file in DirAccess.get_files_at(LOCAL_DIR):
-			if file.get_extension().to_lower() in ["ogg", "mp3", "wav"]:
-				local.append(LOCAL_DIR + file)
-		local.sort()
+	var local := _local_tracks()
 	if not local.is_empty():
+		_using_local = true
 		return local
 
 	var bundled: Array[String] = []
 	for track in TRACKS:
 		bundled.append(MUSIC_DIR + track)
 	return bundled
+
+func _local_tracks() -> Array[String]:
+	var local: Array[String] = []
+	if DirAccess.dir_exists_absolute(LOCAL_DIR):
+		for file in DirAccess.get_files_at(LOCAL_DIR):
+			if file.get_extension().to_lower() in ["ogg", "mp3", "wav"]:
+				local.append(LOCAL_DIR + file)
+		local.sort()
+	return local
+
+## Riproduce una traccia per ruolo: "level", "boss", "victory", "game_over", "title", "menu".
+## Se l'utente ha musica locale, i ruoli "level" e "boss" usano quella playlist.
+func play_named(key: String, loop := true) -> void:
+	if key in ["level", "boss"]:
+		var local := _local_tracks()
+		if not local.is_empty():
+			if _using_local and player.playing:
+				return
+			_using_local = true
+			_playlist = local
+			_index = 0
+			_loop_current = loop
+			_failures = 0
+			_play_current()
+			return
+
+	var file := ""
+	if key == "level":
+		file = TRACKS[0]
+	elif EXTRA_TRACKS.has(key):
+		file = EXTRA_TRACKS[key]
+	if file == "":
+		return
+	_using_local = false
+	_playlist = [MUSIC_DIR + file]
+	_index = 0
+	_loop_current = loop
+	_failures = 0
+	_play_current()
 
 func _play_current() -> void:
 	if _playlist.is_empty():
@@ -99,7 +136,7 @@ func _load_stream(path: String) -> AudioStream:
 	return null
 
 func _advance() -> void:
-	if _playlist.is_empty():
+	if not _loop_current or _playlist.is_empty():
 		return
 	_index = (_index + 1) % _playlist.size()
 	_play_current()
