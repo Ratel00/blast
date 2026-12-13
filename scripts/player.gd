@@ -34,6 +34,7 @@ var _flash_tween: Tween
 @onready var sprite: Sprite2D = $Sprite
 @onready var muzzle: Marker2D = $Muzzle
 @onready var shot_sound: AudioStreamPlayer = $ShotSound
+@onready var dash_sound: AudioStreamPlayer = $DashSound
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
@@ -73,6 +74,8 @@ func _start_dash(direction: Vector2) -> void:
 	_dash_direction = direction.normalized() if direction != Vector2.ZERO else Vector2.RIGHT
 	_dash_left = dash_time
 	_dash_cooldown_left = dash_cooldown
+	dash_sound.pitch_scale = randf_range(0.95, 1.05)
+	dash_sound.play()
 
 func _shoot() -> void:
 	if bullet_scene == null:

@@ -30,7 +30,10 @@ Testo originale della licenza: `../Side Blaster GFX/License.txt`
 | `audio/player_explosion.wav` | `sfx/sfx15.wav` | esplosione della navicella del giocatore |
 | `audio/player_hit.wav` | `sfx/sfx9.wav` | impatto sul giocatore |
 | `audio/hit.wav` | `sfx/sfx25.wav` | impatto su un nemico |
-| `audio/powerup.wav` | `sfx/sfx2.wav` | jingle power-up (non ancora usato) |
+| `audio/powerup.wav` | `sfx/sfx2.wav` | jingle del potenziamento raccolto |
+| `audio/dash.wav` | — (sintetizzato) | whoosh dello scatto (dash), generato proceduralmente dal progetto |
+
+`audio/dash.wav` non proviene dal pack: è un effetto sintetizzato (rumore filtrato + sweep di frequenza), quindi resta sotto la licenza MIT del progetto e non richiede attribuzione.
 
 Nota: i file `sfx*.wav` non hanno nomi descrittivi. L'abbinamento è stato dedotto da durata e contenuto spettrale ed è facilmente modificabile: basta sostituire il file in `assets/audio/` mantenendo il nome.
 
