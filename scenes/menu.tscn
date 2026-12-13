@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/menu.gd" id="1_menu"]
-[ext_resource type="Script" path="res://scripts/starfield.gd" id="2_stars"]
+[ext_resource type="PackedScene" path="res://scenes/background.tscn" id="2_background"]
 [ext_resource type="PackedScene" path="res://scenes/music.tscn" id="3_music"]
 
 [node name="Menu" type="Control"]
@@ -13,8 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Starfield" type="Node2D" parent="."]
-script = ExtResource("2_stars")
+[node name="Background" parent="." instance=ExtResource("2_background")]
 
 [node name="Title" type="Label" parent="."]
 layout_mode = 1
