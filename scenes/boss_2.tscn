@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/boss_2.gd" id="1_boss2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss_creature_1.png" id="2_frame1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss_creature_2.png" id="3_frame2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss_creature_3.png" id="4_frame3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/boss_creature_4.png" id="5_frame4"]
+[ext_resource type="AudioStream" path="res://assets/audio/hit.wav" id="6_hit"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_boss2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_frame1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_frame3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_frame4")
+}],
+"loop": true,
+"name": &"open",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boss2"]
+size = Vector2(96, 66)
+
+[node name="Boss2" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_boss2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_boss2")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_boss2")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_hit")
+volume_db = -7.0

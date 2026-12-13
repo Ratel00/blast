@@ -17,6 +17,8 @@ position = Vector2(90, 162)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=2120971137]
 
+[node name="Pickups" type="Node2D" parent="."]
+
 [node name="Bullets" type="Node2D" parent="." unique_id=1794253073]
 
 [node name="Effects" type="Node2D" parent="." unique_id=672805998]

@@ -17,6 +17,11 @@ Testo originale della licenza: `../Side Blaster GFX/License.txt`
 | `sprites/enemy_ufo.png` | `images/image35.png` | UFO nemico (50x50) |
 | `sprites/enemy_shot.png` | `images/image29.png` | proiettile nemico (11x11) |
 | `sprites/boss_robot.png` | `images/image540.png` | boss livello 1: robot ritagliato senza gambe (262x270) |
+| `sprites/boss_creature_1.png` | `images/image506.png` | boss livello 2: predatore, frame bocca chiusa (228x185) |
+| `sprites/boss_creature_2.png` | `images/image507.png` | boss livello 2: predatore, frame bocca socchiusa (228x185) |
+| `sprites/boss_creature_3.png` | `images/image508.png` | boss livello 2: predatore, frame bocca aperta (228x185) |
+| `sprites/boss_creature_4.png` | `images/image509.png` | boss livello 2: predatore, frame bocca spalancata (228x185) |
+| `sprites/powerup_cluster.png` | `images/image24.png` | potenziamento "sparo a grappolo" (15x15) |
 | `sprites/explosion_3.png`, `explosion_4.png` | `images/image96.png`, `image97.png` | esplosione grande, 2 frame (40x40) |
 | `sprites/explosion_1.png`, `explosion_2.png` | `images/image94.png`, `image95.png` | esplosione piccola, 2 frame (40x40, non ancora usata) |
 | `audio/shoot.wav` | `sfx/sfx12.wav` | sparo del giocatore |
@@ -25,7 +30,10 @@ Testo originale della licenza: `../Side Blaster GFX/License.txt`
 | `audio/player_explosion.wav` | `sfx/sfx15.wav` | esplosione della navicella del giocatore |
 | `audio/player_hit.wav` | `sfx/sfx9.wav` | impatto sul giocatore |
 | `audio/hit.wav` | `sfx/sfx25.wav` | impatto su un nemico |
-| `audio/powerup.wav` | `sfx/sfx2.wav` | jingle power-up (non ancora usato) |
+| `audio/powerup.wav` | `sfx/sfx2.wav` | jingle del potenziamento raccolto |
+| `audio/dash.wav` | — (sintetizzato) | whoosh dello scatto (dash), generato proceduralmente dal progetto |
+
+`audio/dash.wav` non proviene dal pack: è un effetto sintetizzato (rumore filtrato + sweep di frequenza), quindi resta sotto la licenza MIT del progetto e non richiede attribuzione.
 
 Nota: i file `sfx*.wav` non hanno nomi descrittivi. L'abbinamento è stato dedotto da durata e contenuto spettrale ed è facilmente modificabile: basta sostituire il file in `assets/audio/` mantenendo il nome.
 
