@@ -8,6 +8,9 @@ const ENEMY_SPAWN_X := 620.0
 const PLAYER_START := Vector2(90.0, 162.0)
 const REPO_URL := "https://github.com/Ratel00/blast"
 const PLAYER_EXPLOSION_SOUND := preload("res://assets/audio/player_explosion.wav")
+## Massimo di potenziamenti in scena contemporaneamente.
+const MAX_POWERUPS := 2
+const POWERUP_LABELS := {"cluster": "SPARO A GRAPPOLO"}
 
 const LEVELS: Array[Dictionary] = [
 	{
@@ -17,6 +20,7 @@ const LEVELS: Array[Dictionary] = [
 		"boss_bonus": 3000,
 		"music": "level",
 		"boss_music": "boss",
+		"powerup_interval": 18.0,
 		"waves": {
 			"interval_start": 1.5,
 			"interval_end": 0.8,
@@ -49,6 +53,7 @@ const LEVELS: Array[Dictionary] = [
 		"boss_bonus": 4000,
 		"music": "space_heroes.ogg",
 		"boss_music": "boss",
+		"powerup_interval": 14.0,
 		"enemy_speed_bonus": 15.0,
 		"enemy_hp_bonus": 0.15,
 		"enemy_fire_interval": 1.7,
@@ -83,10 +88,12 @@ enum Phase { INTRO, WAVES, BOSS_WAIT, BOSS, CLEARED, VICTORY, GAME_OVER }
 
 @export var enemy_scene: PackedScene = preload("res://scenes/enemy.tscn")
 @export var explosion_scene: PackedScene = preload("res://scenes/explosion.tscn")
+@export var powerup_scene: PackedScene = preload("res://scenes/powerup.tscn")
 
 @onready var player: Area2D = $Player
 @onready var enemies: Node2D = $Enemies
 @onready var bullets: Node2D = $Bullets
+@onready var pickups: Node2D = $Pickups
 @onready var effects: Node2D = $Effects
 @onready var background: Node2D = $Background
 @onready var hud: CanvasLayer = $HUD
@@ -102,6 +109,7 @@ var _time_left := 0.0
 var _phase_timer := 0.0
 var _spawn_timer := 0.0
 var _big_wave_timer := 12.0
+var _powerup_timer := 0.0
 var _boss_wait := 0.0
 var _debug_timer := false
 var _boss: Node2D
@@ -111,6 +119,7 @@ func _ready() -> void:
 	_rng.randomize()
 	player.bullet_parent = bullets
 	player.damaged.connect(_on_player_damaged)
+	player.powerup_collected.connect(_on_powerup_collected)
 	pause_menu.restart_requested.connect(_restart)
 	pause_menu.quit_requested.connect(_quit)
 	pause_menu.menu_requested.connect(_back_to_menu)
@@ -127,6 +136,7 @@ func _start_level(index: int) -> void:
 	_phase_timer = 1.5
 	_spawn_timer = 0.8
 	_big_wave_timer = float(config.get("waves", {}).get("big_every", 12.0))
+	_powerup_timer = maxf(float(config.get("powerup_interval", 18.0)) * 0.5, 5.0)
 	_boss_wait = 0.0
 	background.configure(config.get("background", {}))
 	hud.set_level(index + 1)
@@ -180,10 +190,27 @@ func _process_waves(delta: float) -> void:
 			_big_wave_timer = float(waves.get("big_every", 12.0))
 			_spawn_wave(int(waves.get("big_count", 5)), progress)
 
+	_process_powerups(delta)
+
 	if _time_left <= 0.0:
 		_phase = Phase.BOSS_WAIT
 		_boss_wait = 0.0
 		hud.show_banner("ATTENZIONE", 1.5)
+
+## Potenziamenti: uno ogni tanto durante le ondate, se non ce ne sono già troppi.
+func _process_powerups(delta: float) -> void:
+	_powerup_timer -= delta
+	if _powerup_timer > 0.0:
+		return
+	_powerup_timer = float(LEVELS[_level_index].get("powerup_interval", 18.0))
+	if pickups.get_child_count() >= MAX_POWERUPS:
+		return
+	_spawn_powerup()
+
+func _spawn_powerup() -> void:
+	var powerup := powerup_scene.instantiate()
+	powerup.position = Vector2(ENEMY_SPAWN_X + 20.0, _rng.randf_range(56.0, 268.0))
+	pickups.add_child(powerup)
 
 func _process_boss_wait(delta: float) -> void:
 	if enemies.get_child_count() == 0:
@@ -245,6 +272,10 @@ func _on_enemy_killed(points: int, at: Vector2) -> void:
 	hud.set_score(score)
 	_spawn_explosion(at)
 
+## Messaggio breve quando il giocatore raccoglie un potenziamento.
+func _on_powerup_collected(kind: String) -> void:
+	hud.show_banner(str(POWERUP_LABELS.get(kind, "POTENZIAMENTO")), 1.2)
+
 func _on_boss_killed(points: int) -> void:
 	_boss = null
 	score += points
@@ -277,6 +308,8 @@ func _clear_field() -> void:
 		bullet.queue_free()
 	for effect in effects.get_children():
 		effect.queue_free()
+	for pickup in pickups.get_children():
+		pickup.queue_free()
 
 func _open_victory() -> void:
 	_phase = Phase.VICTORY

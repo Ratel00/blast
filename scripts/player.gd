@@ -4,8 +4,14 @@ extends Area2D
 ## e scatto breve con Shift (nella direzione di movimento, o a destra da fermo).
 
 signal damaged
+signal powerup_collected(kind: String)
+
+enum Weapon { SINGLE, CLUSTER }
 
 const PLAY_BOUNDS := Rect2(26.0, 22.0, 524.0, 280.0)
+
+## Angoli dello sparo a grappolo, rispetto alla direzione destra.
+const CLUSTER_ANGLES := [-45.0, 0.0, 45.0]
 
 @export var speed := 185.0
 @export var shot_cooldown := 0.16
@@ -20,6 +26,7 @@ var _cooldown := 0.0
 var _dash_left := 0.0
 var _dash_cooldown_left := 0.0
 var _dash_direction := Vector2.RIGHT
+var _weapon := Weapon.SINGLE
 var _invulnerable := 0.0
 var _alive := true
 var _flash_tween: Tween
@@ -71,19 +78,45 @@ func _shoot() -> void:
 	if bullet_scene == null:
 		return
 	_cooldown = shot_cooldown
-	var bullet := bullet_scene.instantiate()
-	bullet.position = muzzle.global_position
-	(bullet_parent if bullet_parent != null else get_parent()).add_child(bullet)
+	if _weapon == Weapon.CLUSTER:
+		# Sparo a grappolo: centro, 45° in su e 45° in giù.
+		for angle in CLUSTER_ANGLES:
+			_spawn_bullet(Vector2.RIGHT.rotated(deg_to_rad(angle)))
+	else:
+		_spawn_bullet(Vector2.RIGHT)
 	shot_sound.play()
 
+func _spawn_bullet(direction: Vector2) -> void:
+	var bullet := bullet_scene.instantiate()
+	bullet.position = muzzle.global_position
+	bullet.direction = direction
+	bullet.speed = bullet_speed
+	(bullet_parent if bullet_parent != null else get_parent()).add_child(bullet)
+
 func _on_area_entered(area: Area2D) -> void:
-	if not _alive or _invulnerable > 0.0:
+	if not _alive:
+		return
+	# I potenziamenti si raccolgono anche durante l'invulnerabilità.
+	if area.has_method("collect"):
+		_apply_powerup(str(area.kind))
+		area.collect()
+		return
+	if _invulnerable > 0.0:
 		return
 	if area.has_method("consume"):
 		area.consume()
+	# Un colpo subito fa perdere il potenziamento attivo.
+	_weapon = Weapon.SINGLE
 	_invulnerable = 1.5
 	_flash_red()
 	damaged.emit()
+
+## Attiva un potenziamento raccolto e avvisa chi mostra i messaggi.
+func _apply_powerup(kind: String) -> void:
+	match kind:
+		"cluster":
+			_weapon = Weapon.CLUSTER
+			powerup_collected.emit(kind)
 
 ## Lampeggio rosso della nave quando viene colpita (indipendente dal blink di invulnerabilità).
 func _flash_red() -> void:
@@ -104,6 +137,7 @@ func die() -> void:
 ## Rimette la nave in gioco dopo una morte parziale.
 func revive(at: Vector2) -> void:
 	_alive = true
+	_weapon = Weapon.SINGLE
 	_dash_left = 0.0
 	_dash_cooldown_left = 0.0
 	position = at

@@ -34,6 +34,12 @@ Ogni livello configura il proprio fondale in `LEVELS`: può usare le **texture d
 2. **Boss**: a timer finito, quando non restano nemici in scena, entra il boss (robot). Niente più timer né ondate: va abbattuto (80 HP nel livello 1, 110 HP nel livello 2).
 3. **Livelli**: boss distrutto → +1 vita e bonus punti (3000, poi 4000); si passa al livello successivo mantenendo punti e vite. Dopo il boss del livello 2 il punteggio va in classifica e compare la schermata “HAI VINTO”.
 
+## Potenziamenti
+
+Durante le ondate compare ogni tanto (18 s nel livello 1, 14 s nel livello 2) un **potenziamento** che attraversa la scena da destra: si raccoglie toccandolo con la nave.
+
+- **Sparo a grappolo**: tre proiettili in espansione (centro, 45° in su, 45° in giù). Resta attivo finché non vieni colpito; al primo colpo torni allo sparo singolo.
+
 ## Struttura
 
 ```

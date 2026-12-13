@@ -17,6 +17,7 @@ Testo originale della licenza: `../Side Blaster GFX/License.txt`
 | `sprites/enemy_ufo.png` | `images/image35.png` | UFO nemico (50x50) |
 | `sprites/enemy_shot.png` | `images/image29.png` | proiettile nemico (11x11) |
 | `sprites/boss_robot.png` | `images/image540.png` | boss livello 1: robot ritagliato senza gambe (262x270) |
+| `sprites/powerup_cluster.png` | `images/image24.png` | potenziamento "sparo a grappolo" (15x15) |
 | `sprites/explosion_3.png`, `explosion_4.png` | `images/image96.png`, `image97.png` | esplosione grande, 2 frame (40x40) |
 | `sprites/explosion_1.png`, `explosion_2.png` | `images/image94.png`, `image95.png` | esplosione piccola, 2 frame (40x40, non ancora usata) |
 | `audio/shoot.wav` | `sfx/sfx12.wav` | sparo del giocatore |

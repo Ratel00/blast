@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/powerup.gd" id="1_powerup"]
+[ext_resource type="Texture2D" path="res://assets/sprites/powerup_cluster.png" id="2_sprite"]
+[ext_resource type="AudioStream" path="res://assets/audio/powerup.wav" id="3_sound"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_powerup"]
+radius = 14.0
+
+[node name="PowerUp" type="Area2D"]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_powerup")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2_sprite")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_powerup")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sound")
+volume_db = -6.0
