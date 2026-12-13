@@ -29,6 +29,15 @@ Testo originale della licenza: `../Side Blaster GFX/License.txt`
 
 Nota: i file `sfx*.wav` non hanno nomi descrittivi. L'abbinamento è stato dedotto da durata e contenuto spettrale ed è facilmente modificabile: basta sostituire il file in `assets/audio/` mantenendo il nome.
 
+## Sfondi
+
+**Space Backgrounds** — Luis Zuno (ansimuz)
+Fonte: https://ansimuz.itch.io/space-background (pack gratuito)
+Licenza: **CC0 / pubblico dominio** — testo in `assets/backgrounds/ansimuz_public_license.pdf`.
+
+File usati nel livello 1 (`assets/backgrounds/ansimuz_old/`): `back.png`, `far-planets.png`, `stars.png`, `planet-big.png`, `planet-ring.png`.
+La variante `assets/backgrounds/ansimuz_blue/` è inclusa per altri livelli.
+
 ## Musica
 
 **Space Shooter Music** — Oblidivm

@@ -15,6 +15,21 @@ const LEVELS: Array[Dictionary] = [
 		"boss_bonus": 3000,
 		"music": "level",
 		"boss_music": "boss",
+		"background": {
+			"textures": {
+				"scale": 2.0,
+				"back": "res://assets/backgrounds/ansimuz_old/back.png",
+				"back_speed": 8.0,
+				"mid": "res://assets/backgrounds/ansimuz_old/far-planets.png",
+				"mid_speed": 14.0,
+				"stars": "res://assets/backgrounds/ansimuz_old/stars.png",
+				"stars_speed": 24.0,
+				"props": [
+					{"path": "res://assets/backgrounds/ansimuz_old/planet-big.png", "x": 440.0, "y": 110.0, "speed": 2.0},
+					{"path": "res://assets/backgrounds/ansimuz_old/planet-ring.png", "x": 22.0, "y": 160.0, "speed": 2.0},
+				],
+			},
+		},
 	},
 ]
 
@@ -27,6 +42,7 @@ enum Phase { INTRO, WAVES, BOSS_WAIT, BOSS, CLEARED, VICTORY, GAME_OVER }
 @onready var enemies: Node2D = $Enemies
 @onready var bullets: Node2D = $Bullets
 @onready var effects: Node2D = $Effects
+@onready var background: Node2D = $Background
 @onready var hud: CanvasLayer = $HUD
 @onready var pause_menu: CanvasLayer = $PauseMenu
 @onready var music: Node = $Music
@@ -66,6 +82,7 @@ func _start_level(index: int) -> void:
 	_spawn_timer = 0.8
 	_big_wave_timer = 12.0
 	_boss_wait = 0.0
+	background.configure(config.get("background", {}))
 	hud.set_level(index + 1)
 	hud.show_banner("LIVELLO %d" % (index + 1), 1.5)
 	music.play_named(config["music"])
