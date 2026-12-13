@@ -38,7 +38,7 @@ Ogni livello configura il proprio fondale in `LEVELS`: può usare le **texture d
 
 Durante le ondate compare ogni tanto (18 s nel livello 1, 14 s nel livello 2) un **potenziamento** che attraversa la scena da destra: si raccoglie toccandolo con la nave.
 
-- **Sparo a grappolo**: tre proiettili in espansione (centro, 45° in su, 45° in giù). Resta attivo finché non vieni colpito; al primo colpo torni allo sparo singolo.
+- **Sparo a grappolo**: tre proiettili in espansione (centro, 25° in su, 25° in giù), con lo sprite orientato lungo la traiettoria. Resta attivo finché non vieni colpito; al primo colpo torni allo sparo singolo.
 
 ## Struttura
 

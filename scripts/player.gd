@@ -11,7 +11,7 @@ enum Weapon { SINGLE, CLUSTER }
 const PLAY_BOUNDS := Rect2(26.0, 22.0, 524.0, 280.0)
 
 ## Angoli dello sparo a grappolo, rispetto alla direzione destra.
-const CLUSTER_ANGLES := [-45.0, 0.0, 45.0]
+const CLUSTER_ANGLES := [-25.0, 0.0, 25.0]
 
 @export var speed := 185.0
 @export var shot_cooldown := 0.16
