@@ -6,6 +6,7 @@ extends CanvasLayer
 
 signal restart_requested
 signal quit_requested
+signal menu_requested
 
 @onready var panel: Control = $Panel
 @onready var title: Label = $Panel/Center/VBox/Title
@@ -15,6 +16,7 @@ signal quit_requested
 @onready var volume_value: Label = $Panel/Center/VBox/VolumeRow/Value
 @onready var resume_button: Button = $Panel/Center/VBox/Resume
 @onready var restart_button: Button = $Panel/Center/VBox/Restart
+@onready var menu_button: Button = $Panel/Center/VBox/Menu
 @onready var quit_button: Button = $Panel/Center/VBox/Quit
 
 var _game_over := false
@@ -31,6 +33,7 @@ func _ready() -> void:
 
 	resume_button.pressed.connect(close)
 	restart_button.pressed.connect(func() -> void: restart_requested.emit())
+	menu_button.pressed.connect(func() -> void: menu_requested.emit())
 	quit_button.pressed.connect(func() -> void: quit_requested.emit())
 
 func _on_volume_changed(value: float) -> void:
@@ -56,6 +59,7 @@ func open_pause() -> void:
 	resume_button.visible = true
 	score_label.visible = false
 	volume_row.visible = true
+	menu_button.visible = false
 	panel.visible = true
 	get_tree().paused = true
 	resume_button.grab_focus()
@@ -72,6 +76,7 @@ func _show_result(title_text: String, score: int, best: int, rank: int) -> void:
 	resume_button.visible = false
 	volume_row.visible = false
 	score_label.visible = true
+	menu_button.visible = true
 	var text := "PUNTI %d\nRECORD %d" % [score, best]
 	if rank == 1:
 		text += "\nNUOVO RECORD!"

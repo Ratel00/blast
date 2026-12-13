@@ -17,8 +17,13 @@ La build macOS non è firmata: al primo avvio serve clic destro → Apri.
 |---|---|
 | Muovi | WASD oppure frecce |
 | Spara | Barra spaziatrice |
+| Naviga nei menu | WASD oppure frecce |
 | Pausa | Esc |
 | Timer di debug | F3 (mostra/nasconde il tempo rimasto) |
+
+## Menu iniziale
+
+La scena di avvio è `scenes/menu.tscn`: titolo, **Gioca**, **Esci** (su web “Torna al progetto”) e la classifica dei migliori 5 punteggi. La musica del menu è `skyfire_title.ogg`; premendo Gioca si passa a `scenes/game.tscn`.
 
 ## Struttura di un livello
 
@@ -30,8 +35,8 @@ La build macOS non è firmata: al primo avvio serve clic destro → Apri.
 
 ```
 assets/      sprite, audio e musica (solo quelli usati nel livello di prova)
-scenes/      main, player, bullet, enemy, enemy_bullet, explosion, hud, pause_menu, music
-scripts/     GDScript del livello
+scenes/      menu, game, player, bullet, enemy, enemy_bullet, explosion, hud, pause_menu, music
+scripts/     GDScript del gioco
 Side Blaster GFX/   pack originale scaricato (sorgente, non referenziato)
 ```
 

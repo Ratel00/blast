@@ -29,6 +29,8 @@ const EXTRA_TRACKS := {
 }
 
 @export var base_volume_db := -8.0
+## Se impostato ("level", "boss", "title"…) parte direttamente con quel ruolo.
+@export var start_key := ""
 
 @onready var player: AudioStreamPlayer = $Player
 
@@ -37,13 +39,17 @@ var _index := 0
 var _failures := 0
 var _loop_current := true
 var _using_local := false
+var _current_key := ""
 
 func _ready() -> void:
 	SaveData.music_volume_changed.connect(_apply_volume)
 	_apply_volume(SaveData.music_volume)
 	player.finished.connect(_advance)
 	_playlist = _build_playlist()
-	_play_current()
+	if start_key != "":
+		play_named(start_key)
+	else:
+		_play_current()
 
 ## Converte il volume lineare 0..1 in dB, mantenendo il livello massimo a base_volume_db.
 func _apply_volume(value: float) -> void:
@@ -76,6 +82,8 @@ func _local_tracks() -> Array[String]:
 ## Riproduce una traccia per ruolo: "level", "boss", "victory", "game_over", "title", "menu".
 ## Se l'utente ha musica locale, i ruoli "level" e "boss" usano quella playlist.
 func play_named(key: String, loop := true) -> void:
+	if key == _current_key and player.playing:
+		return
 	if key in ["level", "boss"]:
 		var local := _local_tracks()
 		if not local.is_empty():
@@ -86,6 +94,7 @@ func play_named(key: String, loop := true) -> void:
 			_index = 0
 			_loop_current = loop
 			_failures = 0
+			_current_key = key
 			_play_current()
 			return
 
@@ -101,6 +110,7 @@ func play_named(key: String, loop := true) -> void:
 	_index = 0
 	_loop_current = loop
 	_failures = 0
+	_current_key = key
 	_play_current()
 
 func _play_current() -> void:

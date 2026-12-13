@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c4dnssmcsc2sw" path="res://scenes/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" uid="uid://dae68fq6jxbei" path="res://scenes/music.tscn" id="6_music"]
 
-[node name="Main" type="Node2D" unique_id=614732274]
+[node name="Game" type="Node2D" unique_id=614732274]
 script = ExtResource("1_main")
 
 [node name="Starfield" type="Node2D" parent="." unique_id=480322417]
@@ -27,3 +27,4 @@ position = Vector2(90, 162)
 [node name="PauseMenu" parent="." unique_id=1413540562 instance=ExtResource("5_pause")]
 
 [node name="Music" parent="." unique_id=1984444549 instance=ExtResource("6_music")]
+start_key = "level"
