@@ -29,9 +29,9 @@ La scena di avvio è `scenes/menu.tscn`: titolo, **Gioca**, **Esci** (su web “
 
 Ogni livello configura il proprio fondale in `LEVELS`: può usare le **texture di ansimuz** (sfondo, stelle, oggetti con parallasse) oppure la modalità procedurale (nebulosa + stelle), con densità, velocità e tinta regolabili.
 
-1. **Ondate**: timer nascosto (90 s nel livello 1); con il passare del tempo le ondate diventano più numerose e veloci.
-2. **Boss**: a timer finito, quando non restano nemici in scena, entra il boss (robot). Niente più timer né ondate: va abbattuto (15 colpi).
-3. **Vittoria**: boss distrutto → +1 vita, bonus 3000 punti, record salvato e schermata “HAI VINTO”.
+1. **Ondate**: timer nascosto (90 s nel livello 1, 75 s nel livello 2); con il passare del tempo le ondate diventano più numerose e veloci. Densità e frequenza sono configurabili per livello.
+2. **Boss**: a timer finito, quando non restano nemici in scena, entra il boss (robot). Niente più timer né ondate: va abbattuto (80 HP nel livello 1, 110 HP nel livello 2).
+3. **Livelli**: boss distrutto → +1 vita e bonus punti (3000, poi 4000); si passa al livello successivo mantenendo punti e vite. Dopo il boss del livello 2 il punteggio va in classifica e compare la schermata “HAI VINTO”.
 
 ## Struttura
 

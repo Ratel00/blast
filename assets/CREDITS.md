@@ -36,7 +36,7 @@ Fonte: https://ansimuz.itch.io/space-background (pack gratuito)
 Licenza: **CC0 / pubblico dominio** — testo in `assets/backgrounds/ansimuz_public_license.pdf`.
 
 File usati nel livello 1 (`assets/backgrounds/ansimuz_old/`): `back.png`, `far-planets.png`, `stars.png`, `planet-big.png`, `planet-ring.png`.
-La variante `assets/backgrounds/ansimuz_blue/` è inclusa per altri livelli.
+File usati nel livello 2 (`assets/backgrounds/ansimuz_blue/`): `blue-back.png`, `blue-stars.png`, `prop-planet-big.png`, `prop-planet-small.png`, `asteroid-1.png`, `asteroid-2.png`.
 
 ## Musica
 

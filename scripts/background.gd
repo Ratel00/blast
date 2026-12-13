@@ -155,21 +155,21 @@ func _draw() -> void:
 func _draw_textured() -> void:
 	var tile: Vector2 = _tex_back.get_size() * _tex_scale
 	var y := floorf((VIEW_SIZE.y - tile.y) / 2.0)
-	var offset := fposmod(_back_offset, tile.x)
-	draw_texture_rect(_tex_back, Rect2(Vector2(-offset, y), tile), false)
-	draw_texture_rect(_tex_back, Rect2(Vector2(-offset + tile.x, y), tile), false)
+	_draw_tiled(_tex_back, _back_offset, y)
 	if _tex_mid != null:
-		var mid_tile: Vector2 = _tex_mid.get_size() * _tex_scale
-		var mid_offset := fposmod(_mid_offset, mid_tile.x)
-		draw_texture_rect(_tex_mid, Rect2(Vector2(-mid_offset, y), mid_tile), false)
-		draw_texture_rect(_tex_mid, Rect2(Vector2(-mid_offset + mid_tile.x, y), mid_tile), false)
+		_draw_tiled(_tex_mid, _mid_offset, y)
 	if _tex_stars != null:
-		var stars_tile: Vector2 = _tex_stars.get_size() * _tex_scale
-		var stars_offset := fposmod(_stars_offset, stars_tile.x)
-		draw_texture_rect(_tex_stars, Rect2(Vector2(-stars_offset, y), stars_tile), false)
-		draw_texture_rect(_tex_stars, Rect2(Vector2(-stars_offset + stars_tile.x, y), stars_tile), false)
+		_draw_tiled(_tex_stars, _stars_offset, y)
 	for prop in _props:
 		var tex: Texture2D = prop.texture
 		var size: Vector2 = tex.get_size() * _tex_scale
 		var position: Vector2 = prop.position - size / 2.0
 		draw_texture_rect(tex, Rect2(position, size), false)
+
+## Disegna la texture in orizzontale, ripetuta: tre copie coprono i 576 px
+## anche quando il tile (scalato) è più stretto della vista.
+func _draw_tiled(tex: Texture2D, offset: float, y: float) -> void:
+	var tile: Vector2 = tex.get_size() * _tex_scale
+	var start := -fposmod(offset, tile.x)
+	for i in 3:
+		draw_texture_rect(tex, Rect2(Vector2(start + tile.x * i, y), tile), false)
