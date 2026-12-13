@@ -80,11 +80,13 @@ func _local_tracks() -> Array[String]:
 	return local
 
 ## Riproduce una traccia per ruolo: "level", "boss", "victory", "game_over", "title", "menu".
-## Se l'utente ha musica locale, i ruoli "level" e "boss" usano quella playlist.
+## Come "music" di un livello si può usare anche un nome file di TRACKS
+## (es. "space_heroes.ogg") per cambiare brano da un livello all'altro.
+## Se l'utente ha musica locale, i ruoli di gioco usano quella playlist.
 func play_named(key: String, loop := true) -> void:
 	if key == _current_key and player.playing:
 		return
-	if key in ["level", "boss"]:
+	if key == "level" or key == "boss" or key in TRACKS:
 		var local := _local_tracks()
 		if not local.is_empty():
 			if _using_local and player.playing:
@@ -101,6 +103,8 @@ func play_named(key: String, loop := true) -> void:
 	var file := ""
 	if key == "level":
 		file = TRACKS[0]
+	elif key in TRACKS:
+		file = key
 	elif EXTRA_TRACKS.has(key):
 		file = EXTRA_TRACKS[key]
 	if file == "":
