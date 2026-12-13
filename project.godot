@@ -13,7 +13,7 @@ config_version=5
 config/name="Blast"
 config/description="Shoot 'em up orizzontale in stile Darius"
 config/version="0.2.0"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.02, 0.02, 0.05, 1)
 boot_splash/show_image=false
@@ -22,6 +22,7 @@ config/icon="res://assets/sprites/player_ship_icon.png"
 [autoload]
 
 SaveData="*res://scripts/save_data.gd"
+UiNav="*res://scripts/ui_navigation.gd"
 
 [display]
 

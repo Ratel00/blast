@@ -51,6 +51,7 @@ func _ready() -> void:
 	player.damaged.connect(_on_player_damaged)
 	pause_menu.restart_requested.connect(_restart)
 	pause_menu.quit_requested.connect(_quit)
+	pause_menu.menu_requested.connect(_back_to_menu)
 	hud.set_score(score)
 	hud.set_lives(lives)
 	hud.set_timer_visible(false)
@@ -186,6 +187,7 @@ func _on_boss_killed(points: int) -> void:
 
 func _open_victory() -> void:
 	_phase = Phase.VICTORY
+	hud.hide_banner()
 	var rank := SaveData.submit_score(score)
 	pause_menu.open_victory(score, SaveData.best_score(), rank)
 
@@ -197,6 +199,7 @@ func _on_player_damaged() -> void:
 	hud.flash_lives()
 	if lives <= 0:
 		_phase = Phase.GAME_OVER
+		hud.hide_banner()
 		player.die()
 		_spawn_explosion(player.global_position, PLAYER_EXPLOSION_SOUND)
 		music.play_named("game_over", false)
@@ -215,6 +218,11 @@ func _restart() -> void:
 	music.stop()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func _back_to_menu() -> void:
+	music.stop()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 func _quit() -> void:
 	SaveData.save_data()

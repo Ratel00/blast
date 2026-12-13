@@ -92,6 +92,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 11
 text = "Ricomincia"
 
+[node name="Menu" type="Button" parent="Panel/Center/VBox"]
+visible = false
+custom_minimum_size = Vector2(140, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Menu"
+
 [node name="Quit" type="Button" parent="Panel/Center/VBox" unique_id=126226054]
 custom_minimum_size = Vector2(140, 22)
 layout_mode = 2

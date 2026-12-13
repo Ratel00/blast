@@ -52,6 +52,12 @@ func show_banner(text: String, seconds: float) -> void:
 	_banner_tween.tween_property(banner, "modulate:a", 0.0, maxf(seconds * 0.3, 0.05))
 	_banner_tween.tween_callback(func() -> void: banner.visible = false)
 
+func hide_banner() -> void:
+	if _banner_tween != null and _banner_tween.is_valid():
+		_banner_tween.kill()
+	banner.visible = false
+	banner.modulate.a = 1.0
+
 ## Lampeggio rosso del contatore vite quando il giocatore viene colpito.
 func flash_lives() -> void:
 	if _lives_tween != null and _lives_tween.is_valid():
