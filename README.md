@@ -17,6 +17,7 @@ La build macOS non è firmata: al primo avvio serve clic destro → Apri.
 |---|---|
 | Muovi | WASD oppure frecce |
 | Spara | Barra spaziatrice |
+| Scatto breve (dash) | Shift |
 | Naviga nei menu | WASD oppure frecce |
 | Pausa | Esc |
 | Timer di debug | F3 (mostra/nasconde il tempo rimasto) |
