@@ -48,7 +48,7 @@ const LEVELS: Array[Dictionary] = [
 	{
 		# Nebulosa blu: ondate più fitte e boss più resistente.
 		"duration": 75.0,
-		"boss_scene": "res://scenes/boss.tscn",
+		"boss_scene": "res://scenes/boss_2.tscn",
 		"boss_hp": 110,
 		"boss_bonus": 4000,
 		"music": "space_heroes.ogg",

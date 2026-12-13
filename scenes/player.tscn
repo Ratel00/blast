@@ -7,7 +7,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 13.0
 
-[node name="Player" type="Area2D" unique_id=1329116008]
+[node name="Player" type="Area2D" unique_id=1329116008 groups=["player"]]
 collision_mask = 28
 script = ExtResource("1_player")
 
