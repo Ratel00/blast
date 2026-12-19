@@ -11,6 +11,16 @@ Shoot 'em up orizzontale in stile Darius, in sviluppo con Godot 4.8 (GDScript).
 Build per Windows, Linux e macOS nelle [Release](https://github.com/Ratel00/blast/releases).
 La build macOS non è firmata: al primo avvio serve clic destro → Apri.
 
+## Screenshot
+
+| Menu | Livello 1 |
+|---|---|
+| ![Menu](screenshots/menu.png) | ![Livello 1](screenshots/livello-1.png) |
+
+| Livello 2: sparo a grappolo | Boss predatore (livello 2) |
+|---|---|
+| ![Livello 2](screenshots/livello-2.png) | ![Boss predatore](screenshots/boss-predatore.png) |
+
 ## Comandi
 
 | Azione | Tasti |
